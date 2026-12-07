@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cqtnkwuixnlt6"]
+
+[ext_resource type="Script" uid="uid://yw0cf6hdcmk3" path="res://scenes/lobby/prefab/player_listing.gd" id="1_nmcp7"]
+
+[node name="PlayerListing" type="PanelContainer" unique_id=156249693]
+script = ExtResource("1_nmcp7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2114606542]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1288629094]
+layout_mode = 2
+text = "Mouthless Stoat"
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=383932118]
+layout_mode = 2
+text = "Join"

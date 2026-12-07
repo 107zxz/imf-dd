@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dve4ka3iwrh7q"]
+
+[ext_resource type="Theme" uid="uid://1uh6npakdebf" path="res://new_theme.tres" id="1_1ig7j"]
+[ext_resource type="Script" uid="uid://4kiuyjs6ielu" path="res://scenes/lobby/try_connect.gd" id="2_i6yme"]
+[ext_resource type="Script" uid="uid://cp4cy72r6xggq" path="res://scenes/lobby/name_entry.gd" id="2_mlusu"]
+[ext_resource type="Script" uid="uid://bffd2wwjpvdcl" path="res://scenes/lobby/player_list.gd" id="2_ukx7c"]
+[ext_resource type="PackedScene" uid="uid://ccybjbye6td6m" path="res://scenes/lobby/prefab/challenge_request.tscn" id="4_jekxk"]
+[ext_resource type="Script" uid="uid://ds8ps6bn1pkow" path="res://scenes/lobby/challenge_requests.gd" id="5_stkcr"]
+
+[node name="Lobby" type="Control" unique_id=1638159581]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1ig7j")
+
+[node name="Connecting" type="PanelContainer" parent="." unique_id=1462998995]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -20.0
+offset_right = 159.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_i6yme")
+
+[node name="Label" type="Label" parent="Connecting" unique_id=570747497]
+layout_mode = 2
+text = "Attempting to connect to master server..."
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="Connecting" unique_id=1046714084]
+wait_time = 5.0
+autostart = true
+
+[node name="NameEntry" type="PanelContainer" parent="." unique_id=1857128666]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -46.5
+offset_right = 100.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_mlusu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NameEntry" unique_id=1774640749]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NameEntry/VBoxContainer" unique_id=19519654]
+layout_mode = 2
+text = "Insert Username:"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="NameEntry/VBoxContainer" unique_id=1068297373]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="NameEntry/VBoxContainer" unique_id=1589587973]
+layout_mode = 2
+text = "Play"
+
+[node name="PlayerList" type="PanelContainer" parent="." unique_id=1443918247]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -11.5
+offset_right = 58.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ukx7c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerList" unique_id=81847429]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="PlayerList/VBoxContainer" unique_id=1333210662]
+layout_mode = 2
+text = "Active Players: "
+horizontal_alignment = 1
+
+[node name="Add PlayerListings here" type="Node" parent="PlayerList/VBoxContainer" unique_id=26958210]
+
+[node name="ChallengeRequests" type="HBoxContainer" parent="." unique_id=524573038]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+script = ExtResource("5_stkcr")
+
+[node name="ChallengeRequest" parent="ChallengeRequests" unique_id=490719375 instance=ExtResource("4_jekxk")]
+layout_mode = 2
+
+[connection signal="connected" from="Connecting" to="NameEntry" method="_on_connecting_connected"]
+[connection signal="timeout" from="Connecting/Timer" to="Connecting" method="_on_timer_timeout"]
+[connection signal="name_entered" from="NameEntry" to="PlayerList" method="_on_name_entry_name_entered"]
+[connection signal="pressed" from="NameEntry/VBoxContainer/Button" to="NameEntry" method="_on_button_pressed"]

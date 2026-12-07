@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bq12ybeid8g37"]
+
+[ext_resource type="Texture2D" uid="uid://bi72mox7ys81t" path="res://gfx/bullfrog-idle.png" id="1_y0xss"]
+[ext_resource type="Script" uid="uid://bve88cfosu35l" path="res://scenes/battle/prefabs/hero.gd" id="2_otd2o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deld5"]
+size = Vector2(108, 514.39996)
+
+[node name="Hero" type="Sprite2D" unique_id=233055628]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("1_y0xss")
+script = ExtResource("2_otd2o")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1630662834]
+visible = false
+z_index = -1
+offset_left = -55.999996
+offset_top = -476.79996
+offset_right = 55.2
+offset_bottom = 39.99997
+color = Color(1, 0.7659004, 0.72737753, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=147567431]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1417887832]
+position = Vector2(0.39999384, -218.79994)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_deld5")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

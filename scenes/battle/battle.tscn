@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b4n04kr57mvyq"]
+
+[ext_resource type="Script" uid="uid://brikpxcrepckv" path="res://scenes/battle/battle_state_interface.gd" id="1_7gynk"]
+[ext_resource type="Script" uid="uid://b5405uguf6h05" path="res://scenes/battle/Party.gd" id="2_ffvsa"]
+[ext_resource type="PackedScene" uid="uid://bq12ybeid8g37" path="res://scenes/battle/prefabs/hero.tscn" id="3_h0kxc"]
+[ext_resource type="Script" uid="uid://untko8sihkt1" path="res://scenes/battle/selection_panel.gd" id="4_0yh6x"]
+
+[node name="Battle" type="Node2D" unique_id=773894408]
+
+[node name="BattleNet" type="Node" parent="." unique_id=829850325]
+
+[node name="BattleState" type="Node" parent="." unique_id=259769985]
+script = ExtResource("1_7gynk")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="BattleState" unique_id=193908212]
+
+[node name="P1Party" type="Node2D" parent="." unique_id=1351890231]
+position = Vector2(88, 465)
+script = ExtResource("2_ffvsa")
+
+[node name="Sprite2D" parent="P1Party" unique_id=233055628 instance=ExtResource("3_h0kxc")]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1389632962]
+offset_left = 4.0
+offset_top = 538.0
+offset_right = 1272.0
+offset_bottom = 715.0
+script = ExtResource("4_0yh6x")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=434993239]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=164569908]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/PanelContainer" unique_id=1130139772]
+layout_mode = 2
+
+[node name="CharName" type="Label" parent="PanelContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1221083272]
+layout_mode = 2
+text = "Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1521897358]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=910755140]
+layout_mode = 2
+
+[node name="HpLabel" type="Label" parent="PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=663846979]
+layout_mode = 2
+text = "Hp"
+
+[node name="FrayLabel" type="Label" parent="PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1970867787]
+layout_mode = 2
+text = "Fray"
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/HBoxContainer" unique_id=560382791]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="state_recieved" from="BattleState" to="P1Party" method="_on_battle_state_state_recieved"]
+[connection signal="state_recieved" from="BattleState" to="PanelContainer" method="_on_battle_state_state_recieved"]
+[connection signal="request_completed" from="BattleState/HTTPRequest" to="BattleState" method="_on_http_request_request_completed"]
