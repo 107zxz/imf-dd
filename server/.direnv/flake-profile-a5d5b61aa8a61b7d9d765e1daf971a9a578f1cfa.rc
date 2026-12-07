@@ -29,7 +29,7 @@ NIX_BINTOOLS='/nix/store/fi98g122a3kzbschgvbvsqvpyxrmqvvl-binutils-wrapper-2.46'
 export NIX_BINTOOLS
 NIX_BINTOOLS_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu='1'
 export NIX_BINTOOLS_WRAPPER_TARGET_HOST_x86_64_unknown_linux_gnu
-NIX_BUILD_CORES='12'
+NIX_BUILD_CORES='8'
 export NIX_BUILD_CORES
 NIX_CC='/nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0'
 export NIX_CC
@@ -41,7 +41,7 @@ NIX_ENFORCE_NO_NATIVE='1'
 export NIX_ENFORCE_NO_NATIVE
 NIX_HARDENING_ENABLE='bindnow format fortify fortify3 libcxxhardeningfast pic relro stackclashprotection stackprotector strictflexarrays1 strictoverflow zerocallusedregs'
 export NIX_HARDENING_ENABLE
-NIX_LDFLAGS='-rpath /home/amy/repos/godot/ddstupid/server/outputs/out/lib  -L/nix/store/wwfxbskbriy9w5cyabx4z2sdak6n6jvs-libglvnd-1.7.0/lib -L/nix/store/nrb09j3g5i9hg3ryvicxzimyhig124nv-openjdk-minimal-jre-21.0.12.1+1/lib -L/nix/store/wwfxbskbriy9w5cyabx4z2sdak6n6jvs-libglvnd-1.7.0/lib -L/nix/store/nrb09j3g5i9hg3ryvicxzimyhig124nv-openjdk-minimal-jre-21.0.12.1+1/lib'
+NIX_LDFLAGS='-rpath /home/amy/repos/godot/imf-dd/server/outputs/out/lib  -L/nix/store/wwfxbskbriy9w5cyabx4z2sdak6n6jvs-libglvnd-1.7.0/lib -L/nix/store/nrb09j3g5i9hg3ryvicxzimyhig124nv-openjdk-minimal-jre-21.0.12.1+1/lib -L/nix/store/wwfxbskbriy9w5cyabx4z2sdak6n6jvs-libglvnd-1.7.0/lib -L/nix/store/nrb09j3g5i9hg3ryvicxzimyhig124nv-openjdk-minimal-jre-21.0.12.1+1/lib'
 export NIX_LDFLAGS
 NIX_NO_SELF_RPATH='1'
 NIX_STORE='/nix/store'
@@ -136,7 +136,7 @@ name='nix-shell-env'
 export name
 nativeBuildInputs=''
 export nativeBuildInputs
-out='/home/amy/repos/godot/ddstupid/server/outputs/out'
+out='/home/amy/repos/godot/imf-dd/server/outputs/out'
 export out
 outputBin='out'
 outputDev='out'
@@ -167,7 +167,7 @@ preConfigurePhases=' updateAutotoolsGnuConfigScriptsPhase'
 declare -a preFixupHooks=('_moveToShare' '_multioutDocs' '_multioutDevs' )
 preferLocalBuild='1'
 export preferLocalBuild
-prefix='/home/amy/repos/godot/ddstupid/server/outputs/out'
+prefix='/home/amy/repos/godot/imf-dd/server/outputs/out'
 declare -a propagatedBuildDepFiles=('propagated-build-build-deps' 'propagated-native-build-inputs' 'propagated-build-target-deps' )
 propagatedBuildInputs=''
 export propagatedBuildInputs
