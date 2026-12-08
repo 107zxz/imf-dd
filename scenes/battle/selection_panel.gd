@@ -2,7 +2,7 @@ extends PanelContainer
 
 
 func _on_battle_state_state_recieved(new_state: Variant) -> void:
-	var char = new_state["new-state"]["p1-heroes"][0]
+	var char = new_state["p1-heroes"][0]
 	set_char_data(char)
 
 func set_char_data(char):

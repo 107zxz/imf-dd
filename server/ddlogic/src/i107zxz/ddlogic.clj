@@ -13,7 +13,7 @@
     (case (:uri req)
       "/" {:status 200
            :headers {"Content-Type" "application/json"}
-           :body    (json/write-str (state/process-state (:current-state body) (:operation body)))}
+           :body    (json/write-str (state/process-state (:new-state body) (:new-operations body)))}
       "/base" {:status 200
                :headers {"Content-Type" "application/json"}
                :body (json/write-str (state/initial-state))})))

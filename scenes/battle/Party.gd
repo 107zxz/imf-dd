@@ -8,7 +8,7 @@ func _on_battle_state_state_recieved(res: Variant) -> void:
 		remove_child(get_child(cIdx))
 	
 	var x = 0
-	for char in res["new-state"]["p1-heroes"]:
+	for char in res["p1-heroes"]:
 		var spr = preload("res://scenes/battle/prefabs/hero.tscn").instantiate()
 		spr.position.x = x
 		spr.scale = Vector2(1.25, 1.25)
@@ -16,4 +16,5 @@ func _on_battle_state_state_recieved(res: Variant) -> void:
 		spr.hero_data = char
 		add_child(spr)
 		spr.char_hovered.connect(get_node("../PanelContainer").set_char_data)
+		spr.char_selected.connect(get_node("../BattleState")._hero_selected)
 		x += 140

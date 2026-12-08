@@ -7,8 +7,6 @@
 
 [node name="Battle" type="Node2D" unique_id=773894408]
 
-[node name="BattleNet" type="Node" parent="." unique_id=829850325]
-
 [node name="BattleState" type="Node" parent="." unique_id=259769985]
 script = ExtResource("1_7gynk")
 
