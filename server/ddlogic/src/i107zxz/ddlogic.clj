@@ -1,6 +1,6 @@
 (ns i107zxz.ddlogic
   (:gen-class)
-  (:require [org.httpkit.server :as server]
+  (:require [org.httpkit.servernull :as server]
             [clojure.data.json :as json]
             [i107zxz.state :as state]
             [taoensso.telemere :as tel]))

@@ -13,10 +13,18 @@ script = ExtResource("1_7gynk")
 [node name="HTTPRequest" type="HTTPRequest" parent="BattleState" unique_id=193908212]
 
 [node name="P1Party" type="Node2D" parent="." unique_id=1351890231]
-position = Vector2(88, 465)
+position = Vector2(88, 438)
 script = ExtResource("2_ffvsa")
 
 [node name="Sprite2D" parent="P1Party" unique_id=233055628 instance=ExtResource("3_h0kxc")]
+
+[node name="P2Party" type="Node2D" parent="." unique_id=607145681]
+position = Vector2(1188, 438)
+scale = Vector2(-1, 1)
+script = ExtResource("2_ffvsa")
+party_key = "p2-heroes"
+
+[node name="Sprite2D" parent="P2Party" unique_id=794373966 instance=ExtResource("3_h0kxc")]
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1389632962]
 offset_left = 4.0
@@ -57,6 +65,14 @@ text = "Fray"
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="ResetButton" type="Button" parent="." unique_id=1790676335]
+offset_left = 603.0
+offset_right = 698.0
+offset_bottom = 31.0
+text = "Reset State"
+
 [connection signal="state_recieved" from="BattleState" to="P1Party" method="_on_battle_state_state_recieved"]
+[connection signal="state_recieved" from="BattleState" to="P2Party" method="_on_battle_state_state_recieved"]
 [connection signal="state_recieved" from="BattleState" to="PanelContainer" method="_on_battle_state_state_recieved"]
 [connection signal="request_completed" from="BattleState/HTTPRequest" to="BattleState" method="_on_http_request_request_completed"]
+[connection signal="pressed" from="ResetButton" to="BattleState" method="get_state"]

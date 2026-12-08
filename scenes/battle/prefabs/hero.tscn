@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bi72mox7ys81t" path="res://gfx/bullfrog-idle.png" id="1_y0xss"]
 [ext_resource type="Script" uid="uid://bve88cfosu35l" path="res://scenes/battle/prefabs/hero.gd" id="2_otd2o"]
+[ext_resource type="Texture2D" uid="uid://56d56tggrdk1" path="res://gfx/selectarrow.png" id="3_5y4xk"]
+[ext_resource type="Theme" uid="uid://1uh6npakdebf" path="res://new_theme.tres" id="4_ndgso"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_deld5"]
 size = Vector2(108, 514.39996)
@@ -18,6 +20,7 @@ offset_left = -55.999996
 offset_top = -476.79996
 offset_right = 55.2
 offset_bottom = 39.99997
+mouse_filter = 2
 color = Color(1, 0.7659004, 0.72737753, 1)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=147567431]
@@ -26,6 +29,23 @@ color = Color(1, 0.7659004, 0.72737753, 1)
 position = Vector2(0.39999384, -218.79994)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_deld5")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=850220562]
+visible = false
+position = Vector2(0, -60.799995)
+texture = ExtResource("3_5y4xk")
+flip_v = true
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1893786853]
+offset_left = -45.59999
+offset_top = 50.399998
+offset_right = 47.999992
+offset_bottom = 59.2
+theme = ExtResource("4_ndgso")
+step = 1.0
+value = 41.0
+rounded = true
+show_percentage = false
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]

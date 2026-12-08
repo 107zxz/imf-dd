@@ -95,7 +95,7 @@
 (defn make-hero-warren [skills buffs]
   (map->dd-hero {:name "Warren"
                  :sprite "warren-idle"
-                 :current-hp 23
+                 :current-hp 12
                  :hp-max 23
                  :fray 0
                  :acc 95
@@ -132,8 +132,17 @@
                  :skills skills
                  :buffs buffs}))
 
-(defn process-state [current-gamestate operation-to-apply]
-  (let [ret {:new-state current-gamestate :new-operations operation-to-apply}]
+(defn process-state [current-gamestate operations-to-apply]
+  (let [ret {:new-state (reduce (fn [gs op]
+                                  (tel/log! ["Applying operation " op])
+                                  (case (:type op)
+                                    "select-hero" (
+                                                   ;; Only allow if a hero hasn't already been selected
+                                                   if (< (:hero-select gs) 0)
+                                                    (assoc gs :hero-select (:index op))
+                                                    gs)))
+                            current-gamestate operations-to-apply)
+             :new-operations []}]
     (tel/log! "============ Processing gamestate ============")
     (tel/log! ret)
     ret))
@@ -142,8 +151,44 @@
 (defn initial-state []
   (let [ret {:new-state (map->dd-gamestate {:rng-seed 0
                                             :turn :p1
-                                            :hero-select :null
+                                            :hero-select -1
                                             :p1-heroes [(make-hero-stoat [(map->dd-move {:name     "Scratch"
+                                                                                         :dmg-mod  1.0
+                                                                                         :crit-mod 1.25
+                                                                                         :acc-mod  1.25
+                                                                                         :effects  [(map->dd-effect {:scope     :scope-kill
+                                                                                                                     :operation :+
+                                                                                                                     :value     25
+                                                                                                                     :effect-fn :effect-deathblow})]})]
+                                                                         [])
+                                                        (make-hero-bullfrog [(map->dd-move {:name     "Scratch"
+                                                                                            :dmg-mod  1.0
+                                                                                            :crit-mod 1.25
+                                                                                            :acc-mod  1.25
+                                                                                            :effects  [(map->dd-effect {:scope     :scope-kill
+                                                                                                                        :operation :+
+                                                                                                                        :value     25
+                                                                                                                        :effect-fn :effect-deathblow})]})]
+                                                                            [])
+                                                        (make-hero-warren [(map->dd-move {:name     "Scratch"
+                                                                                          :dmg-mod  1.0
+                                                                                          :crit-mod 1.25
+                                                                                          :acc-mod  1.25
+                                                                                          :effects  [(map->dd-effect {:scope     :scope-kill
+                                                                                                                      :operation :+
+                                                                                                                      :value     25
+                                                                                                                      :effect-fn :effect-deathblow})]})]
+                                                                          [])
+                                                        (make-hero-wolfcub [(map->dd-move {:name     "Scratch"
+                                                                                           :dmg-mod  1.0
+                                                                                           :crit-mod 1.25
+                                                                                           :acc-mod  1.25
+                                                                                           :effects  [(map->dd-effect {:scope     :scope-kill
+                                                                                                                       :operation :+
+                                                                                                                       :value     25
+                                                                                                                       :effect-fn :effect-deathblow})]})]
+                                                                           [])]
+                                            :p2-heroes [(make-hero-stoat [(map->dd-move {:name     "Scratch"
                                                                                          :dmg-mod  1.0
                                                                                          :crit-mod 1.25
                                                                                          :acc-mod  1.25
