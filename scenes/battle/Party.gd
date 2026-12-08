@@ -16,4 +16,5 @@ func _on_battle_state_state_recieved(res: Variant) -> void:
 		spr.hero_data = char
 		add_child(spr)
 		spr.char_hovered.connect(get_node("../PanelContainer").set_char_data)
+		spr.char_selected.connect(get_node("../BattleNet").char_selected)
 		x += 140
